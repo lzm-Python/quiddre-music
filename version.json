@@ -1,0 +1,8 @@
+{
+  "name": "Quiddre Music",
+  "version": "1.0",
+  "date": "2026-12-19",
+  "exe": "QuiddreMusic.exe",
+  "size": "0.6MB",
+  "notes": "首个版本：音乐库 / 图片库 / 视频库 / 音乐商店，ffmpeg 可选解码包"
+}
