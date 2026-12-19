@@ -1,8 +1,8 @@
 {
   "name": "Quiddre Music",
-  "version": "1.0",
+  "version": "1.1",
   "date": "2026-12-19",
   "exe": "QuiddreMusic.exe",
-  "size": "0.6MB",
-  "notes": "首个版本：音乐库 / 图片库 / 视频库 / 音乐商店，ffmpeg 可选解码包"
+  "size": "0.63MB",
+  "notes": "新增收音机（网络电台）：25 个电台、分类筛选、直播计时、断流自动重连、radio: 命令行直达"
 }
