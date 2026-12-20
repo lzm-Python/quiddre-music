@@ -1,8 +1,8 @@
 # Quiddre Music
 
-Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片查看器 + 公版音乐商店 + 网络电台 + 网络电视 + 自有图片格式 QIF。
+Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片查看器 + 公版音乐商店 + 网络电台 + 网络电视 + 自有图片格式 QIF（含专属图标）。
 
-- 单文件 EXE，约 0.67MB，不写注册表、不装服务，删除即卸载
+- 单文件 EXE，约 0.69MB，不装服务，删除即卸载（仅“关联 QIF 图标”会写当前用户注册表，可一键撤销）
 - .NET Framework 4.8 + WPF，纯 C# 代码建界面，没有 XAML
 - 内置 1443 首免费授权曲库（Incompetech / Kevin MacLeod，CC BY 4.0），边下边播 + 本地缓存
 - ffmpeg 作为可选解码增强包：设置页一键下载，或手动放 `ffmpeg\ffmpeg.exe`
@@ -37,6 +37,12 @@ Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片
 QuiddreMusic.exe "qif:D:\照片"
 ```
 
+## QIF 的专属图标
+
+`qif.ico` 是 QIF 的格式图标：紫色圆角底 + 白色 Q + 右上角照片角标，打包 16 / 24 / 32 / 48 / 64 / 128 / 256 七种尺寸（PNG 压缩的 ICO，16 像素档只留 Q）。构建时以 `EmbeddedResource` 进 EXE，运行时由 `QifIcon.EnsureFile()` 释放到 `%APPDATA%\Quiddre Music\qif.ico`。
+
+设置页“QIF 图标与文件关联”可以一键把 `.qif` 关联到本程序：写 `HKCU\Software\Classes\.qif` 与 `Quiddre.QIF`（DefaultIcon + shell\open\command），并发 `SHChangeNotify` 让资源管理器立刻换图标；关联前把原有默认值备份在 `.qif` 键的 `QuiddreBackup` 里，“取消关联”时原样还原。全程只动当前用户，不需要管理员权限。
+
 ## 目录结构
 
 ```
@@ -56,6 +62,7 @@ src/
   Store.cs              曲库加载、在线更新、试听缓存、下载
   Qif.cs                QIF 编解码（算术编码 / 调色板 / YCoCg / 内嵌缩略图）
   QifTool.cs            QIF 的界面侧封装：读图、转换、生成 BitmapSource
+  QifIcon.cs            QIF 图标释放 + .qif 文件关联（HKCU，可撤销）
   ViewMusic.cs          音乐库三视图
   ViewPhoto.cs          图片墙与查看器（含转 QIF）
   ViewVideo.cs          视频播放界面（也负责显示视频台画面）
@@ -64,10 +71,11 @@ src/
   Live.cs               视频台直播泵（拉 m3u8 分片、本地拼块、双播放器接力）
   ViewRadio.cs          收音机页（电台 / 视频台两个页签）
   ViewPlaylist.cs       歌单
-  ViewSettings.cs       设置（文件夹、ffmpeg、关于）
+  ViewSettings.cs       设置（文件夹、ffmpeg、QIF 图标与文件关联、关于）
   ViewNowPlaying.cs     正在播放页
   catalog.json          曲库索引（1443 条，构建时内嵌进 EXE）
-  app.ico               图标
+  app.ico               程序图标
+  qif.ico               QIF 格式图标（内嵌，关联时释放）
 ```
 
 ## 编译
