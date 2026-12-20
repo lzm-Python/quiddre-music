@@ -1,8 +1,8 @@
 {
   "name": "Quiddre Music",
-  "version": "1.2",
-  "size": "0.66MB",
+  "version": "1.3",
+  "size": "0.67MB",
   "exe": "QuiddreMusic.exe",
-  "date": "2026-12-19",
-  "notes": "新增视频台（网络电视）：5 个公开直播源、自建 HLS 分片泵 + 双播放器接力、自动挑码率、边看边换台、tv: 命令行直达"
+  "date": "2026-12-20",
+  "notes": "新增 QIF 自有图片格式：全自研无损编解码（调色板 / YCoCg / 中值预测 / 算术编码 + Deflate 择优），照片类比 PNG 小 25%-42%，内嵌缩略图，查看器一键转换、qif: 命令行批量转换"
 }

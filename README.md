@@ -1,8 +1,8 @@
 # Quiddre Music
 
-Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片查看器 + 公版音乐商店 + 网络电台 + 网络电视。
+Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片查看器 + 公版音乐商店 + 网络电台 + 网络电视 + 自有图片格式 QIF。
 
-- 单文件 EXE，约 0.66MB，不写注册表、不装服务，删除即卸载
+- 单文件 EXE，约 0.67MB，不写注册表、不装服务，删除即卸载
 - .NET Framework 4.8 + WPF，纯 C# 代码建界面，没有 XAML
 - 内置 1443 首免费授权曲库（Incompetech / Kevin MacLeod，CC BY 4.0），边下边播 + 本地缓存
 - ffmpeg 作为可选解码增强包：设置页一键下载，或手动放 `ffmpeg\ffmpeg.exe`
@@ -11,7 +11,7 @@ Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片
 
 音乐库：mp3 / flac / wav / m4a / ogg / wma，按歌曲、专辑、艺术家三种视图浏览，读 ID3 与 FLAC 标签、封面。
 
-图片库：jpg / png / bmp / gif / webp，缩略图墙 + 查看器（缩放、平移、旋转、幻灯片）。
+图片库：jpg / png / bmp / gif / webp / qif，缩略图墙 + 查看器（缩放、平移、旋转、幻灯片），查看器里可一键转成 QIF。
 
 视频库：mp4 / mkv / avi / mov / wmv / flv，画面等比居中，控制条、全屏、字幕开关、断点续看。
 
@@ -23,12 +23,26 @@ Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片
 
 播放核心：顺序 / 单曲 / 随机循环，进度拖动，音量，快捷键（空格、左右 ±5s、上下音量、F 全屏、Esc 退出、Ctrl+O 打开）。
 
+## QIF —— 自有图片格式
+
+`.qif` 是完全自研的无损图像格式，编解码都在 `Qif.cs` 里，不依赖任何外部图片库。
+
+编码链：≤256 色走调色板；否则可逆 YCoCg 去相关 + 中值边缘预测 + 16 级纹理上下文 + 逐上下文偏差校正 + 自适应二进制算术编码。每个文件同时试一遍“逐行自适应滤波 + Deflate”，取更小的那条。文件内嵌一张长边 192 的缩略图，图片墙只解这一张。
+
+实测无损、逐像素校验一致：照片与视频画面比同画质 PNG 小 25%–42%；纯色块与文字截图与 PNG 打平或略大 5%–20%；一批 1080p 截图合计为 PNG 的 85%。1080p 编码 0.4–0.7 秒，解码 0.1–0.25 秒。
+
+批量转换：
+
+```
+QuiddreMusic.exe "qif:D:\照片"
+```
+
 ## 目录结构
 
 ```
 src/
   QuiddreMusic.csproj   工程文件（net48 / UseWPF / 内嵌曲库）
-  Program.cs            入口，TLS 与全局异常
+  Program.cs            入口，TLS 与全局异常，radio: / tv: / qif: 命令行
   MainWindow.cs         主壳：布局、播放核心、快捷键、拖放
   MainWindow.Extra.cs   重扫、歌单辅助
   Models.cs             MediaFile / Album / StoreTrack / Playlist / Settings
@@ -40,8 +54,10 @@ src/
   Library.cs            媒体库扫描与聚合
   Subs.cs               srt / ass 字幕解析
   Store.cs              曲库加载、在线更新、试听缓存、下载
+  Qif.cs                QIF 编解码（算术编码 / 调色板 / YCoCg / 内嵌缩略图）
+  QifTool.cs            QIF 的界面侧封装：读图、转换、生成 BitmapSource
   ViewMusic.cs          音乐库三视图
-  ViewPhoto.cs          图片墙与查看器
+  ViewPhoto.cs          图片墙与查看器（含转 QIF）
   ViewVideo.cs          视频播放界面（也负责显示视频台画面）
   ViewStore.cs          音乐商店
   Radio.cs              网络电台目录 + 视频台目录 + 本机调谐硬件探测
