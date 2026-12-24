@@ -1,8 +1,8 @@
 {
   "name": "Quiddre Music",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "size": "0.74MB",
   "exe": "QuiddreMusic.exe",
   "date": "2026-12-24",
-  "notes": "换程序图标：墨蓝圆角底 + 金色大写 Q，Q 环即黑胶唱片，四角透明，避开紫底白 Q（Quiddre Flash 特征）；去掉 256 档把体积压在 0.74MB；关于页加作者署名 金晨旭（LZM），版权行同步"
+  "notes": "撤销 1.4.2 的名称署名改动：关于页、公司信息、版权行全部回到 Quiddre (LZM)；程序图标沿用 1.4.2 的墨蓝底金色 Q（Q 环即黑胶）"
 }

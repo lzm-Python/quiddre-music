@@ -103,6 +103,6 @@ dotnet build -c Release
 
 ## 版权
 
-© 2026 金晨旭（LZM）. All Rights Reserved. 30 年不闭源。
+© 2026 Quiddre (LZM). All Rights Reserved. 30 年不闭源。
 
 代码以 MIT License 发布，见 LICENSE。
