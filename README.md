@@ -2,7 +2,7 @@
 
 Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片查看器 + 公版音乐商店 + 网络电台 + 网络电视 + 自有图片格式 QIF（含专属图标）。
 
-- 单文件 EXE，约 0.68MB，不装服务，删除即卸载（仅“关联 QIF 图标”会写当前用户注册表，可一键撤销）
+- 单文件 EXE，约 0.74MB，不装服务，删除即卸载（仅“关联 QIF 图标”会写当前用户注册表，可一键撤销）
 - .NET Framework 4.8 + WPF，纯 C# 代码建界面，没有 XAML
 - 内置 1443 首免费授权曲库（Incompetech / Kevin MacLeod，CC BY 4.0），边下边播 + 本地缓存
 - ffmpeg 作为可选解码增强包：设置页一键下载，或手动放 `ffmpeg\ffmpeg.exe`
@@ -36,6 +36,12 @@ Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片
 ```
 QuiddreMusic.exe "qif:D:\照片"
 ```
+
+## 程序图标
+
+`app.ico` 是墨蓝圆角底 + 金色大写 Q，Q 的圆环本身就是黑胶唱片（同心纹、中心金孔），尾巴干净、不带花纹。整张图只有墨蓝和金色，跟 Quiddre 家族的金蓝一脉；刻意不碰“深底 + 白色大写 Q”，那是 Quiddre Flash 的特征。
+
+打包 16 / 24 / 32 / 48 / 64 / 128 六种尺寸（PNG 压缩的 ICO），四角透明。256 档没放：那一档 PNG 独立就有 126KB，会把 EXE 从 0.74MB 顶到 1.0MB，128 档放大由系统补间也够看。
 
 ## QIF 的专属图标
 
@@ -97,6 +103,6 @@ dotnet build -c Release
 
 ## 版权
 
-© 2026 Quiddre (LZM). All Rights Reserved. 30 年不闭源。
+© 2026 金晨旭（LZM）. All Rights Reserved. 30 年不闭源。
 
 代码以 MIT License 发布，见 LICENSE。

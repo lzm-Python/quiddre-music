@@ -1,8 +1,8 @@
 {
   "name": "Quiddre Music",
-  "version": "1.4.1",
-  "size": "0.68MB",
+  "version": "1.4.2",
+  "size": "0.74MB",
   "exe": "QuiddreMusic.exe",
   "date": "2026-12-24",
-  "notes": "重做 QIF 图标：去掉紫底大 Q（原版与 Quiddre Flash 撞脸），改白色纸片 + 青绿照片 + QIF 字样，64px 起显示字母，16-48 只留照片；关联 / 重新关联后资源管理器当场换图"
+  "notes": "换程序图标：墨蓝圆角底 + 金色大写 Q，Q 环即黑胶唱片，四角透明，避开紫底白 Q（Quiddre Flash 特征）；去掉 256 档把体积压在 0.74MB；关于页加作者署名 金晨旭（LZM），版权行同步"
 }
