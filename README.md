@@ -2,7 +2,7 @@
 
 Windows 上的多合一媒体程序：音频播放器 + 视频播放器 + 图片查看器 + 公版音乐商店 + 网络电台 + 网络电视 + 自有图片格式 QIF（含专属图标）。
 
-- 单文件 EXE，约 0.69MB，不装服务，删除即卸载（仅“关联 QIF 图标”会写当前用户注册表，可一键撤销）
+- 单文件 EXE，约 0.68MB，不装服务，删除即卸载（仅“关联 QIF 图标”会写当前用户注册表，可一键撤销）
 - .NET Framework 4.8 + WPF，纯 C# 代码建界面，没有 XAML
 - 内置 1443 首免费授权曲库（Incompetech / Kevin MacLeod，CC BY 4.0），边下边播 + 本地缓存
 - ffmpeg 作为可选解码增强包：设置页一键下载，或手动放 `ffmpeg\ffmpeg.exe`
@@ -39,7 +39,7 @@ QuiddreMusic.exe "qif:D:\照片"
 
 ## QIF 的专属图标
 
-`qif.ico` 是 QIF 的格式图标：紫色圆角底 + 白色 Q + 右上角照片角标，打包 16 / 24 / 32 / 48 / 64 / 128 / 256 七种尺寸（PNG 压缩的 ICO，16 像素档只留 Q）。构建时以 `EmbeddedResource` 进 EXE，运行时由 `QifIcon.EnsureFile()` 释放到 `%APPDATA%\Quiddre Music\qif.ico`。
+`qif.ico` 走文件类型图标的路子：白色圆角纸片 + 青绿照片（太阳加山），64 像素以上在照片下方印深蓝 QIF 字样，16–48 只留照片。第一版是紫底大 Q + 照片角标，跟 Quiddre Flash 撞脸，已整体换掉。打包 16 / 24 / 32 / 48 / 64 / 128 / 256 七种尺寸（PNG 压缩的 ICO），构建时以 `EmbeddedResource` 进 EXE，运行时由 `QifIcon.EnsureFile()` 释放到 `%APPDATA%\Quiddre Music\qif.ico`；释放前逐字节比对，版本更新后旧图标不会赖在缓存里。
 
 设置页“QIF 图标与文件关联”可以一键把 `.qif` 关联到本程序：写 `HKCU\Software\Classes\.qif` 与 `Quiddre.QIF`（DefaultIcon + shell\open\command），并发 `SHChangeNotify` 让资源管理器立刻换图标；关联前把原有默认值备份在 `.qif` 键的 `QuiddreBackup` 里，“取消关联”时原样还原。全程只动当前用户，不需要管理员权限。
 
